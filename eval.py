@@ -52,7 +52,9 @@ def escalate_correcto(r: Respuesta, esperado: dict) -> bool:
 
 
 def fuentes_esperadas(r: Respuesta, esperado: dict) -> bool:
-    """True si todas las fuentes esperadas están en la respuesta (aunque haya más)."""
+    """True si están las fuentes esperadas; si no se espera ninguna, no debe citar ninguna."""
+    if esperado["sources"] == []:
+        return r.sources == []
     return set(esperado["sources"]) <= set(r.sources)
 
 

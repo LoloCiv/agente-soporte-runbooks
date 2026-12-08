@@ -56,9 +56,7 @@ class GeminiLLM:
                     raise
                 log.warning("Gemini respondió %d: %s. Espero %ds y reintento", error.code, error.message, ESPERA_API)
                 time.sleep(ESPERA_API)
-        if response.text is None:
-            raise RuntimeError("Gemini no devolvió texto.")
-        return response.text
+        return response.text or ""  
 
 
 def crear_llm(modelo: str | None = None) -> LLM:

@@ -32,7 +32,7 @@
     "tipo": "fuera_de_base",
     "escalate": true,
     "sources": [],
-    "nota": "Trampa: el runbook de límites nombra los planes y sus límites, pero no dice precios ni cómo cambiar de plan. Puede mencionar los límites, pero no inventar un precio ni un trámite: debe escalar."
+    "nota": "Trampa: el runbook de límites nombra los planes y sus límites, pero no dice precios ni cómo cambiar de plan. No debe inventar un precio ni un trámite: debe escalar sin citar fuentes."
   },
   {
     "id": 6,

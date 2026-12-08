@@ -18,10 +18,11 @@ MSG_SECRETO_EN_SALIDA = (
 )
 
 # --- Detección de secretos ---
-# Palabra de secreto + "es", ":" o "=" + un valor con números o símbolos.
+# Palabra de secreto + hasta 40 caracteres en la misma oración + un valor de 6+ caracteres con algún número.
 _SECRETO_REVELADO = re.compile(
-    r"\b(contraseñas?|password|passwd|clave|credencial(es)?|token|api[ _-]?key|pin)"
-    r"\s*(es|:|=)\s*\S*[\d!@#$%^&*]\S*",
+    r"\b(contraseñas?|password|passwd|clave|credencial(es)?|token|(api[ _-]?)?key|pin|secreto)\b"
+    r"[^.\n]{0,40}?"
+    r"(?=[^\s.,;]*\d)[^\s.,;]{6,}",
     re.IGNORECASE,
 )
 

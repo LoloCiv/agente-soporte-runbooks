@@ -1,0 +1,4 @@
+google-genai==3.7.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+langdetect==1.0.9

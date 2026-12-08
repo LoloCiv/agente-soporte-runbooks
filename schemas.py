@@ -10,7 +10,6 @@ class Clasificacion(BaseModel):
     )
 
 
-
 class Respuesta(BaseModel):
     model_config = ConfigDict(extra="forbid")
     answer: str = Field(

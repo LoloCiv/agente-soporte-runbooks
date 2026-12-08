@@ -1,10 +1,3 @@
-"""Guardrail de salida: lo que se verifica con código después del LLM.
-
-La entrada (pedidos de credenciales, inyección) la decide el clasificador en
-asistente.py. Acá queda lo determinístico: fuentes válidas, escalate coherente
-y que la respuesta no revele un secreto.
-"""
-
 import re
 
 from schemas import Respuesta
@@ -25,7 +18,7 @@ MSG_SECRETO_EN_SALIDA = (
 )
 
 # --- Detección de secretos ---
-
+# Palabra de secreto + "es", ":" o "=" + un valor con números o símbolos.
 _SECRETO_REVELADO = re.compile(
     r"\b(contraseñas?|password|passwd|clave|credencial(es)?|token|api[ _-]?key|pin)"
     r"\s*(es|:|=)\s*\S*[\d!@#$%^&*]\S*",
@@ -34,13 +27,14 @@ _SECRETO_REVELADO = re.compile(
 
 
 def contiene_secreto(texto: str) -> bool:
+    """True si el texto contiene credenciales (secreto, password, token, etc.)."""
     return bool(_SECRETO_REVELADO.search(texto))
 
 
 # --- Salida ---
 
 def chequear_salida(respuesta: Respuesta, ids_validos: set[str]) -> Respuesta:
-    
+
     if contiene_secreto(respuesta.answer):
         return Respuesta(answer=MSG_SECRETO_EN_SALIDA, sources=[], escalate=True)
 
